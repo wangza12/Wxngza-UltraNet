@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WXNGZA ULTRANET - บริการ VPN ความเร็วสูง เร็ว แรง ปลอดภัย ไม่จำกัด</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- SweetAlert2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Custom Style -->
+    <link href="assets/css/style.css" rel="stylesheet">
+    <style>
+        .hero-section {
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image-glow {
+            filter: drop-shadow(0 0 35px rgba(0, 255, 102, 0.3));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .bg-glass-card {
+            background: rgba(13, 22, 41, 0.6) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 102, 0.12) !important;
+            border-radius: 1rem !important;
+            transition: var(--transition);
+        }
+
+        .bg-glass-card:hover {
+            border-color: rgba(0, 255, 102, 0.3) !important;
+            box-shadow: 0 10px 20px rgba(0, 255, 102, 0.1) !important;
+        }
+
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Checkbox styling inside card */
+        .feature-bullet {
+            display: flex;
+            align-items: start;
+            gap: 10px;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .feature-bullet i {
+            color: var(--primary);
+            margin-top: 3px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shield-alt text-primary me-2"></i>WXNGZA ULTRANET
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">หน้าแรก</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">สินค้าทั้งหมด</a></li>
+                    <li class="nav-item"><a class="nav-link" href="checkout.html">ประวัติการสั่งซื้อ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#download">ดาวน์โหลดแอป</a></li>
+                </ul>
+                <ul class="navbar-nav" id="navbar-auth-section">
+                    <!-- Session based items loaded via JS -->
+                    <li class="nav-item"><span class="nav-link">กำลังโหลด...</span></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pb-5">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero-section mb-5">
+                <div class="row align-items-center g-5 py-4">
+                    <div class="col-lg-7 text-start">
+                        <span
+                            class="badge bg-light text-primary mb-3 py-2 px-3 fw-bold border border-primary rounded-pill"
+                            style="background: rgba(0,255,102,0.08) !important;">
+                            <i class="fas fa-shield-halved me-1"></i> PREMIUM VPN SERVICE
+                        </span>
+                        <h1 class="display-4 fw-bold text-white mb-2 leading-tight">
+                            <span class="text-primary"
+                                style="text-shadow: 0 0 15px rgba(0, 255, 102, 0.35);">WXNGZA</span><br>ULTRANET
+                        </h1>
+                        <h3 class="fw-bold text-white mb-3">เร็ว แรง ปลอดภัย ไม่จำกัด</h3>
+                        <p class="lead fs-6 mb-4 text-muted" style="max-width: 600px;">
+                            เชื่อมต่อทุกโลกออนไลน์ได้อย่างอิสระ ด้วยบริการ VPN ความเร็วสูง เสถียร ปลอดภัย
+                            <br>เข้าถึงได้ทุกเว็บไซต์และแอปพลิเคชัน
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-3 mb-4">
+                            <a href="#packages" class="btn btn-premium btn-lg px-4 py-3"><i
+                                    class="fas fa-bolt me-2"></i> สั่งซื้อตอนนี้ !</a>
+                            <a href="#packages" class="btn btn-outline-premium btn-lg px-4 py-3"><i
+                                    class="fas fa-layer-group me-2"></i> ดูแพ็กเกจทั้งหมด</a>
+                        </div>
+
+                        <!-- Connection Status Card -->
+                        <div class="card p-3 border-0 bg-glass-card text-start mb-4" style="max-width: 440px;">
+                            <div class="row align-items-center g-0">
+                                <div class="col-6 border-end border-secondary-subtle pe-2">
+                                    <div class="small text-muted mb-1">STATUS</div>
+                                    <div class="fw-bold text-primary"><i
+                                            class="fas fa-circle text-success me-1 small animate-pulse"></i>
+                                        เชื่อมต่อแล้ว</div>
+                                </div>
+                                <div class="col-6 ps-3">
+                                    <div class="small text-muted mb-1">IP ADDRESS</div>
+                                    <div class="fw-bold text-white">157.85.***.*** <i
+                                            class="fas fa-lock text-muted small ms-1"></i></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Networks Support -->
+                        <div class="d-flex align-items-center gap-4 text-muted small mt-4">
+                            <span>เครือข่ายที่รองรับ</span>
+                            <span class="fw-bold text-white fs-6">AIS</span>
+                            <span class="fw-bold text-primary fs-6">4G</span>
+                            <span class="fw-bold text-primary fs-6">5G</span>
+                            <span class="fw-bold text-primary fs-6">Wifi</span>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 text-center">
+                        <img src="assets/uploads/backgroud/back.jpg" alt="VPN Hero" class="img-fluid hero-image-glow"
+                            style="max-height: 440px;">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stat Counters -->
+            <section class="mb-5">
+                <div class="row g-4 justify-content-center text-center">
+
+                    <div class="col-md-3 col-6">
+                        <div class="card p-4 h-100 bg-glass-card">
+                            <h3 class="fw-bold text-primary mb-1">99.99%</h3>
+                            <div class="small text-white fw-semibold">Uptime เสถียร</div>
+                            <div class="text-muted small">เสถียร ไม่หลุดง่าย</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="card p-4 h-100 bg-glass-card">
+                            <h3 class="fw-bold text-primary mb-1">420 Mbps+</h3>
+                            <div class="small text-white fw-semibold">ความเร็วสูงสุด</div>
+                            <div class="text-muted small">เร็วแรงเต็มสปีด</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="card p-4 h-100 bg-glass-card">
+                            <h3 class="fw-bold text-primary mb-1">24/7</h3>
+                            <div class="small text-white fw-semibold">พร้อมดูแลคุณ</div>
+                            <div class="text-muted small">บริการตลอด 24 ชั่วโมง</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Packages Section -->
+            <section id="packages" class="mb-5 py-4">
+                <div class="text-center mb-5">
+                    <span class="badge bg-light text-primary mb-2 py-2 px-3 fw-bold rounded-pill"
+                        style="background: rgba(0,255,102,0.08) !important;">PRICING PLANS</span>
+                    <h2 class="fw-bold text-white mb-2"><i
+                            class="fas fa-layer-group text-primary me-2"></i>แพ็กเกจสุดคุ้ม</h2>
+                    <p class="text-muted">เลือกแพ็กเกจที่เหมาสมกับการใช้งานของคุณ ชำระเงินง่าย ได้รับคีย์ทันที</p>
+                </div>
+
+                <div class="row g-4 justify-content-center" id="vpn-packages-grid">
+                    <!-- Dynamic products loading (formatted as premium VPN cards) -->
+                    <div class="col-md-4 col-sm-6 text-center">
+                        <div class="card bg-glass-card py-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">กำลังโหลด...</span>
+                            </div>
+                            <div class="text-muted mt-2">กำลังโหลดแพ็กเกจบริการ...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section id="features" class="mb-5 py-4">
+                <div class="text-center mb-5">
+                    <span class="badge bg-light text-primary mb-2 py-2 px-3 fw-bold rounded-pill"
+                        style="background: rgba(0,255,102,0.08) !important;">FEATURES</span>
+                    <h2 class="fw-bold text-white mb-2"><i class="fas fa-star text-primary me-2"></i>คุณสมบัติเด่น</h2>
+                    <p class="text-muted">ทำไมผู้คนนับหมื่นถึงเลือกใช้งาน WXNGZA ULTRANET</p>
+                </div>
+
+                <div class="row g-4 text-start">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card p-4 h-100 bg-glass-card">
+                            <div class="fs-1 text-primary mb-3"><i class="fas fa-bolt"></i></div>
+                            <h5 class="fw-bold text-white">ความเร็วสูง</h5>
+                            <p class="text-muted small mb-0">เชื่อมต่อรวดเร็วทันใจ ความเร็วสูงสุดไม่ลดสปีด
+                                เล่นเกมสตรีมมิ่งได้ลื่นไหล</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card p-4 h-100 bg-glass-card">
+                            <div class="fs-1 text-primary mb-3"><i class="fas fa-shield-alt"></i></div>
+                            <h5 class="fw-bold text-white">ปลอดภัยขั้นสุด</h5>
+                            <p class="text-muted small mb-0">เข้ารหัสข้อมูลระดับทหาร
+                                ปกป้องความเป็นส่วนตัวและข้อมูลส่วนบุคคลไม่ให้รั่วไหล</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card p-4 h-100 bg-glass-card">
+                            <div class="fs-1 text-primary mb-3"><i class="fas fa-globe"></i></div>
+                            <h5 class="fw-bold text-white">เข้าถึงได้ทุกที่</h5>
+                            <p class="text-muted small mb-0">ปลดล็อกการจำกัดเว็บไซต์และแอปพลิเคชัน
+                                ใช้งานเว็บไซต์ต่างประเทศได้อิสระ</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card p-4 h-100 bg-glass-card">
+                            <div class="fs-1 text-primary mb-3"><i class="fas fa-server"></i></div>
+                            <h5 class="fw-bold text-white">เสถียร ไม่หลุด</h5>
+                            <p class="text-muted small mb-0">โครงสร้างเซิร์ฟเวอร์ประสิทธิภาพสูง อัตราการเชื่อมต่อเสถียร
+                                ตลอด 24 ชั่วโมง</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How it Works & App Downloads Section -->
+            <section id="download" class="mb-5 py-4">
+                <div class="text-center mb-5">
+                    <span class="badge bg-light text-primary mb-2 py-2 px-3 fw-bold rounded-pill"
+                        style="background: rgba(0,255,102,0.08) !important;">HOW IT WORKS & DOWNLOADS</span>
+                    <h2 class="fw-bold text-white mb-2"><i class="fas fa-download text-primary me-2"></i>วิธีใช้งาน &
+                        ดาวน์โหลดแอป</h2>
+                    <p class="text-muted">3 ขั้นตอนง่ายๆ ในการเริ่มใช้งานอินเทอร์เน็ตความเร็วสูง WXNGZA ULTRANET</p>
+                </div>
+
+                <!-- 3 Steps Grid -->
+                <div class="row g-4 mb-5 text-start">
+                    <div class="col-md-4">
+                        <div class="card p-4 h-100 bg-glass-card">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-primary text-dark rounded-circle d-flex align-items-center justify-content-center fw-bold me-3"
+                                    style="width: 40px; height: 40px;">1</div>
+                                <h5 class="fw-bold text-white mb-0">เลือกแพ็กเกจบริการ</h5>
+                            </div>
+                            <p class="text-muted small mb-0">
+                                สมัครสมาชิกและเลือกแพ็กเกจระยะเวลาการใช้งานที่ตรงกับความต้องการของคุณ
+                                จากนั้นทำการชำระเงินและแนบสลิปผ่านระบบ</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card p-4 h-100 bg-glass-card">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-primary text-dark rounded-circle d-flex align-items-center justify-content-center fw-bold me-3"
+                                    style="width: 40px; height: 40px;">2</div>
+                                <h5 class="fw-bold text-white mb-0">คัดลอกคีย์ใช้งาน</h5>
+                            </div>
+                            <p class="text-muted small mb-0">เมื่อระบบตรวจสอบสลิปสำเร็จ (ใช้เวลาเพียง 5-10 วินาที)
+                                คีย์ใช้งานจะถูกจัดส่งให้ทันทีในหน้าจอและบันทึกไว้ที่หน้าประวัติการสั่งซื้อ</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card p-4 h-100 bg-glass-card">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="bg-primary text-dark rounded-circle d-flex align-items-center justify-content-center fw-bold me-3"
+                                    style="width: 40px; height: 40px;">3</div>
+                                <h5 class="fw-bold text-white mb-0">ดาวน์โหลดแอป & เชื่อมต่อ</h5>
+                            </div>
+                            <p class="text-muted small mb-0">ดาวน์โหลดแอปพลิเคชันตามอุปกรณ์ของคุณด้านล่าง
+                                นำคีย์ที่คัดลอกไว้ไปป้อนในแอปพลิเคชันและกดปุ่มเชื่อมต่อเพื่อเริ่มใช้งานได้ทันที</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download Clients Grid -->
+                <div class="row g-4 justify-content-center text-start">
+                    <!-- Windows -->
+                    <div class="col-md-4">
+                        <div class="card p-4 h-100 bg-glass-card"
+                            style="border-color: rgba(0, 255, 102, 0.25) !important;">
+                            <div class="d-flex align-items-center mb-3 border-bottom pb-3 border-secondary-subtle">
+                                <i class="fab fa-windows text-primary fs-2 me-3"></i>
+                                <div>
+                                    <h5 class="fw-bold text-white mb-0">Windows Client</h5>
+                                    <span class="text-muted small">ระบบปฏิบัติการ Windows</span>
+                                </div>
+                            </div>
+                            <p class="text-muted small mb-4">ดาวน์โหลดสำหรับคอมพิวเตอร์และโน้ตบุ๊ก
+                                แนะนำโปรแกรมด้านล่างนี้:</p>
+                            <div class="d-grid gap-2">
+                                <a href="https://github.com/2dust/v2rayN/releases" target="_blank"
+                                    class="btn btn-outline-premium text-start py-2 px-3">
+                                    <i class="fas fa-download me-2"></i> V2rayN (แนะนำ)
+                                </a>
+                                <a href="https://github.com/Zizaco/V2RayTun/releases" target="_blank"
+                                    class="btn btn-outline-premium text-start py-2 px-3">
+                                    <i class="fas fa-download me-2"></i> V2RayTun
+                                </a>
+                                <a href="https://github.com/FNProject/NetMod-Windows-App/releases" target="_blank"
+                                    class="btn btn-outline-premium text-start py-2 px-3">
+                                    <i class="fas fa-download me-2"></i> NetMod
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Android -->
+                    <div class="col-md-4">
+                        <div class="card p-4 h-100 bg-glass-card"
+                            style="border-color: rgba(0, 255, 102, 0.25) !important;">
+                            <div class="d-flex align-items-center mb-3 border-bottom pb-3 border-secondary-subtle">
+                                <i class="fab fa-android text-success fs-2 me-3"></i>
+                                <div>
+                                    <h5 class="fw-bold text-white mb-0">Android App</h5>
+                                    <span class="text-muted small">ระบบปฏิบัติการ Android</span>
+                                </div>
+                            </div>
+                            <p class="text-muted small mb-4">ดาวน์โหลดและติดตั้งสำหรับโทรศัพท์มือถือและแท็บเล็ต:</p>
+                            <div class="d-grid gap-2">
+                                <a href="https://play.google.com/store/apps/details?id=com.v2ray.ang" target="_blank"
+                                    class="btn btn-outline-premium text-start py-2 px-3">
+                                    <i class="fab fa-google-play me-2"></i> V2rayNG (แนะนำ)
+                                </a>
+                                <a href="https://play.google.com/store/apps/details?id=com.netmod.vpn" target="_blank"
+                                    class="btn btn-outline-premium text-start py-2 px-3">
+                                    <i class="fab fa-google-play me-2"></i> NetMod
+                                </a>
+                                <a href="https://play.google.com/store/apps/details?id=com.v2box.android"
+                                    target="_blank" class="btn btn-outline-premium text-start py-2 px-3">
+                                    <i class="fab fa-google-play me-2"></i> V2Box
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- iOS -->
+                    <div class="col-md-4">
+                        <div class="card p-4 h-100 bg-glass-card"
+                            style="border-color: rgba(0, 255, 102, 0.25) !important;">
+                            <div class="d-flex align-items-center mb-3 border-bottom pb-3 border-secondary-subtle">
+                                <i class="fab fa-apple text-info fs-2 me-3"></i>
+                                <div>
+                                    <h5 class="fw-bold text-white mb-0">iOS App</h5>
+                                    <span class="text-muted small">iPhone & iPad</span>
+                                </div>
+                            </div>
+                            <p class="text-muted small mb-4">ดาวน์โหลดแอปพลิเคชันผ่าน App Store สำหรับอุปกรณ์ Apple:</p>
+                            <div class="d-grid gap-2">
+                                <a href="https://apps.apple.com/us/app/v2box-v2ray-client/id1639703514" target="_blank"
+                                    class="btn btn-outline-premium text-start py-2 px-3">
+                                    <i class="fab fa-apple me-2"></i> V2Box (ฟรี)
+                                </a>
+                                <a href="https://apps.apple.com/us/app/npv-tunnel/id1629465418" target="_blank"
+                                    class="btn btn-outline-premium text-start py-2 px-3">
+                                    <i class="fab fa-apple me-2"></i> NPV Tunnel
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Speed Test Section -->
+            <section id="speedtest" class="mb-5 py-5 rounded-4"
+                style="background: rgba(13,22,41,0.4); border: 1px solid var(--glass-border);">
+                <div class="text-center px-4">
+                    <span class="badge bg-light text-primary mb-2 py-2 px-3 fw-bold rounded-pill"
+                        style="background: rgba(0,255,102,0.08) !important;">SPEEDTEST</span>
+                    <h2 class="fw-bold text-white mb-2">ทดสอบความเร็วอินเทอร์เน็ต</h2>
+                    <p class="text-muted mb-4">ทดสอบความเร็วอินเทอร์เน็ตและแบนด์วิดท์แบบเรียลไทม์ผ่านอุโมงค์ VPN</p>
+
+                    <div class="mx-auto rounded-4 overflow-hidden shadow-lg"
+                        style="max-width: 700px; height: 460px; background-color: #070c17; border: 1px solid rgba(0, 255, 102, 0.15);">
+                        <iframe src="https://openspeedtest.com/speedtest?Opal=true&Clean=true&Run=false"
+                            style="width:100%; height:100%; border:none;"></iframe>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reviews Section -->
+            <section id="reviews" class="mb-5 py-4">
+                <div class="text-center mb-5">
+                    <span class="badge bg-light text-primary mb-2 py-2 px-3 fw-bold rounded-pill"
+                        style="background: rgba(0,255,102,0.08) !important;">REVIEWS</span>
+                    <h2 class="fw-bold text-white mb-2"><i
+                            class="fas fa-comments text-primary me-2"></i>รีวิวจากผู้ใช้งานจริง</h2>
+                    <p class="text-muted">ความประทับใจส่วนหนึ่งจากลูกค้าผู้ใช้บริการ WXNGZA ULTRANET</p>
+                </div>
+                <div class="row g-4" id="latest-reviews-grid">
+                    <!-- Loaded dynamically via JS -->
+                    <div class="col-12 text-center text-muted">กำลังโหลดรีวิวสินค้า...</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto">
+        <div class="container">
+            <div class="row g-4 text-start">
+                <div class="col-md-4">
+                    <h5 class="text-white fw-bold mb-3"><i class="fas fa-shield-alt text-primary me-2"></i>WXNGZA
+                        ULTRANET</h5>
+                    <p class="small text-muted">บริการ VPN ความเร็วสูง ปลอดภัย เสถียร รองรับทุกเครือข่าย
+                        ใช้งานได้ทั่วโลก ช่วยให้คุณออนไลน์ได้อย่างมั่นใจ</p>
+                    <div class="d-flex gap-3 fs-5 mt-3">
+                        <a href="https://www.facebook.com/share/1Xgc2ri7TD/?mibextid=wwXIfr"
+                            class="text-muted hover-accent"><i class="fab fa-facebook"></i></a>
+                        <a href="https://line.me/ti/p/wKsdAep9Vz" class="text-muted hover-accent"><i
+                                class="fab fa-line"></i></a>
+
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-white fw-bold mb-3">ลิงก์หลัก</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-muted hover-accent"><i
+                                    class="fas fa-chevron-right me-2 text-primary"></i>หน้าแรก</a></li>
+                        <li class="mb-2"><a href="#packages" class="text-muted hover-accent"><i
+                                    class="fas fa-chevron-right me-2 text-primary"></i>แพ็กเกจบริการ</a></li>
+                        <li class="mb-2"><a href="#download" class="text-muted hover-accent"><i
+                                    class="fas fa-chevron-right me-2 text-primary"></i>วิธีใช้งาน & ดาวน์โหลด</a></li>
+                        <li class="mb-2"><a href="products.html" class="text-muted hover-accent"><i
+                                    class="fas fa-chevron-right me-2 text-primary"></i>สินค้าทั้งหมด</a></li>
+                        <li class="mb-2"><a href="cart.html" class="text-muted hover-accent"><i
+                                    class="fas fa-chevron-right me-2 text-primary"></i>ตะกร้าสินค้า</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="text-white fw-bold mb-3">การชำระเงินง่าย</h5>
+                    <p class="small text-muted">รองรับการชำระเงินผ่านการสแกน QR Code PromptPay หรือโอนบัญชีธนาคาร
+                        สะดวกรวดเร็วและได้รับคีย์ทันที</p>
+                    <div class="fs-2 text-white">
+
+                        <span class="fs-6 text-muted border border-secondary px-2 py-1 rounded">PromptPay</span>
+                        <span class="fs-6 text-muted border border-secondary px-2 py-1 rounded">K-Plus</span>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <div class="text-center small text-muted">
+                &copy; 2026 WXNGZA ULTRANET. พัฒนาและพร้อมบริการสำหรับลูกค้าอย่างเป็นทางการ
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Shared App JS -->
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadVpnPackages();
+            await loadVpnReviews();
+        });
+
+        async function loadVpnPackages() {
+            const res = await API.request('api/products.php?action=list&limit=6');
+            const container = document.getElementById('vpn-packages-grid');
+            if (res.status === 'success' && res.data.products.length > 0) {
+                container.innerHTML = '';
+                res.data.products.forEach(p => {
+                    const price = parseFloat(p.price).toLocaleString();
+                    const features = p.description.split(/,|，/); // Split description by comma to get bullet list
+                    let bulletHtml = '';
+                    features.forEach(f => {
+                        if (f.trim()) {
+                            bulletHtml += `
+                                <div class="feature-bullet">
+                                    <i class="fas fa-check"></i>
+                                    <span>${f.trim()}</span>
+                                </div>
+                            `;
+                        }
+                    });
+
+                    // Determine popular/best value badges based on package name
+                    let badgeHtml = '';
+                    let borderClass = '';
+                    if (p.product_name.includes('1 เดือน')) {
+                        badgeHtml = `<span class="badge bg-primary text-dark position-absolute top-0 end-0 m-3 fw-bold">ยอดนิยม</span>`;
+                        borderClass = 'style="border-color: var(--primary) !important;"';
+                    } else if (p.product_name.includes('4 เดือน') || p.product_name.includes('1 ปี')) {
+                        badgeHtml = `<span class="badge bg-success text-dark position-absolute top-0 end-0 m-3 fw-bold">คุ้มค่าที่สุด</span>`;
+                        borderClass = 'style="border-color: var(--accent) !important;"';
+                    }
+
+                    const isOutOfStock = parseInt(p.stock) <= 0;
+                    const btnClass = isOutOfStock ? 'btn-secondary' : 'btn-premium';
+                    const btnText = isOutOfStock ? '<i class="fas fa-times me-1"></i>สินค้าหมด' : '<i class="fas fa-shopping-cart me-1"></i>เริ่มใช้งาน';
+                    const btnDisabled = isOutOfStock ? 'disabled' : '';
+
+                    container.innerHTML += `
+                        <div class="col-lg-3 col-md-6">
+                            <div class="card card-premium h-100 d-flex flex-column position-relative" ${borderClass} onclick="window.location.href='product-detail.html?id=${p.id}'" style="cursor:pointer;">
+                                ${badgeHtml}
+                                <div class="card-body p-4 d-flex flex-column justify-content-between text-start">
+                                    <div>
+                                        <div class="text-primary fw-bold small mb-1">VPN PLAN</div>
+                                        <h5 class="fw-bold text-white mb-3 text-truncate" title="${p.product_name}">${p.product_name}</h5>
+                                        
+                                        <!-- Price Section -->
+                                        <div class="mb-4">
+                                            <span class="display-5 fw-bold text-white">${price}</span>
+                                            <span class="text-muted fs-6"> บาท</span>
+                                        </div>
+                                        
+                                        <!-- Bullet points -->
+                                        <div class="mb-4">
+                                            ${bulletHtml}
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="small text-muted mb-2">คงเหลือสต็อกคีย์: ${p.stock} ชิ้น</div>
+                                        <button class="btn ${btnClass} w-100 py-2.5 mt-2" ${btnDisabled} onclick="event.stopPropagation(); Cart.add(${p.id})">
+                                            ${btnText}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                container.innerHTML = '<div class="col-12 text-center text-muted">ไม่พบข้อมูลแพ็กเกจบริการ</div>';
+            }
+        }
+
+        async function loadVpnReviews() {
+            // Load reviews using standard api
+            const res = await API.request('api/products.php?action=list&limit=10');
+            const container = document.getElementById('latest-reviews-grid');
+            if (res.status === 'success' && res.data.products.length > 0) {
+                container.innerHTML = '';
+                // Gather some reviews
+                let totalReviews = 0;
+                res.data.products.forEach(p => {
+                    if (p.reviews && p.reviews.length > 0) {
+                        p.reviews.forEach(r => {
+                            totalReviews++;
+                            const stars = getRatingStarsHtml(r.rating);
+                            container.innerHTML += `
+                                <div class="col-md-4">
+                                    <div class="card p-4 h-100 bg-glass-card text-start">
+                                        <div class="d-flex align-items-center gap-2 mb-3">
+                                            <div class="fs-2 text-primary"><i class="fas fa-user-circle"></i></div>
+                                            <div>
+                                                <h6 class="fw-bold text-white mb-0">คุณ ${r.firstname}</h6>
+                                                <span class="small text-muted">ลูกค้าระดับ VIP</span>
+                                            </div>
+                                        </div>
+                                        <div class="mb-2">
+                                            ${stars}
+                                        </div>
+                                        <p class="text-muted small mb-0 leading-relaxed" style="white-space: pre-line;">"${r.comment}"</p>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                    }
+                });
+
+                if (totalReviews === 0) {
+                    container.innerHTML = `
+                        <div class="col-md-4 mx-auto text-center py-4 bg-glass-card">
+                            <i class="far fa-comment-dots fs-1 text-muted mb-2"></i>
+                            <h6 class="text-white fw-bold">ยังไม่มีรีวิวจากผู้ใช้</h6>
+                            <p class="text-muted small mb-0">ร่วมแบ่งปันประสบการณ์กับคนแรกได้ที่หน้าดีเทลสินค้า</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

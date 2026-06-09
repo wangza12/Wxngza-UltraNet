@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตะกร้าสินค้า - WXNGZA ULTRANET</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- SweetAlert2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Custom Style -->
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shield-alt text-primary me-2"></i>WXNGZA ULTRANET
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">สินค้าทั้งหมด</a></li>
+                    <li class="nav-item"><a class="nav-link" href="checkout.html">ประวัติการสั่งซื้อ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#download">ดาวน์โหลดแอป</a></li>
+                </ul>
+                <ul class="navbar-nav" id="navbar-auth-section">
+                    <li class="nav-item"><span class="nav-link">กำลังโหลด...</span></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-5">
+        <div class="container">
+            <h2 class="fw-bold mb-4 text-dark"><i class="fas fa-shopping-cart text-primary me-2"></i>ตะกร้าสินค้าของคุณ
+            </h2>
+
+            <div class="row g-4">
+                <!-- Cart Items List (Col 8) -->
+                <div class="col-lg-8">
+                    <div class="card p-4 rounded-4 bg-glass-card">
+                        <div class="table-responsive">
+                            <table class="table align-middle" id="cart-table" style="display:none;">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col" colspan="2">สินค้า</th>
+                                        <th scope="col" class="text-center">ราคา/ชิ้น</th>
+                                        <th scope="col" class="text-center">จำนวน</th>
+                                        <th scope="col" class="text-end">ราคารวม</th>
+                                        <th scope="col" class="text-center">จัดการ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cart-items-body">
+                                    <!-- Dynamic rows injected here -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Empty Cart Placeholder -->
+                        <div id="cart-empty-placeholder" class="text-center py-5">
+                            <i class="fas fa-shopping-basket fs-1 text-muted mb-3"></i>
+                            <h5 class="fw-semibold text-secondary">ไม่มีสินค้าในตะกร้า</h5>
+                            <p class="text-muted">กลับไปยังหน้าแคตตาล็อกเพื่อเลือกซื้อผลิตภัณฑ์ที่คุณชื่นชอบ</p>
+                            <a href="products.html" class="btn btn-premium mt-2"><i
+                                    class="fas fa-arrow-left me-2"></i>ไปช้อปปิ้งเลย</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary Panel (Col 4) -->
+                <div class="col-lg-4">
+                    <div class="card p-4 rounded-4 bg-glass-card" id="summary-panel"
+                        style="display:none;">
+                        <h4 class="fw-bold text-dark mb-4">สรุปยอดชำระ</h4>
+                        <div class="d-flex justify-content-between mb-2 pb-2 border-bottom">
+                            <span class="text-muted">จำนวนสินค้าทั้งหมด</span>
+                            <span class="fw-semibold text-dark" id="summary-total-qty">0 ชิ้น</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-4 pb-2">
+                            <span class="text-muted fs-5">ยอดรวมสุทธิ</span>
+                            <span class="fw-bold text-primary fs-4" id="summary-total-price">0 ฿</span>
+                        </div>
+                        <button class="btn btn-premium w-100 py-3 mb-2" id="btn-proceed-checkout">
+                            <i class="fas fa-check-circle me-2"></i>ดำเนินการสั่งซื้อสินค้า
+                        </button>
+                        <a href="products.html" class="btn btn-outline-secondary w-100 btn-sm"><i
+                                class="fas fa-arrow-left me-2"></i>เลือกซื้อสินค้าต่อ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto">
+        <div class="container">
+            <hr class="border-secondary mb-4">
+            <div class="text-center small text-muted">
+                &copy; 2026 WXNGZA ULTRANET. พัฒนาและพร้อมบริการสำหรับลูกค้าทั่วไปอย่างเป็นทางการ
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Shared App JS -->
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Give API.init time to establish user session
+            setTimeout(renderCart, 800);
+
+            document.getElementById('btn-proceed-checkout').addEventListener('click', () => {
+                if (!window.currentUser) {
+                    Swal.fire({
+                        icon: 'info',
+                        title: 'กรุณาเข้าสู่ระบบ',
+                        text: 'กรุณาเข้าสู่ระบบก่อนดำเนินการชำระเงิน ตะกร้าสินค้าจะถูกโอนย้ายไปยังบัญชีของคุณโดยอัตโนมัติ',
+                        confirmButtonText: 'ไปหน้าล็อกอิน',
+                        showCancelButton: true,
+                        cancelButtonText: 'ยกเลิก',
+                        confirmButtonColor: '#4f46e5'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = 'login.html';
+                        }
+                    });
+                } else {
+                    window.location.href = 'checkout.html';
+                }
+            });
+        });
+
+        async function renderCart() {
+            const tbody = document.getElementById('cart-items-body');
+            const cartTable = document.getElementById('cart-table');
+            const placeholder = document.getElementById('cart-empty-placeholder');
+            const summaryPanel = document.getElementById('summary-panel');
+
+            // If user is logged in, fetch from DB
+            let items = [];
+            if (window.currentUser) {
+                const res = await API.request('api/cart.php?action=get');
+                if (res.status === 'success') {
+                    items = res.data;
+                }
+            } else {
+                // Fetch details for localStorage items
+                const localCart = JSON.parse(localStorage.getItem('cart')) || [];
+                if (localCart.length > 0) {
+                    // Fetch full product list to map prices and details
+                    const res = await API.request('api/products.php?action=list&limit=100');
+                    if (res.status === 'success') {
+                        const allProducts = res.data.products;
+                        items = localCart.map(local => {
+                            const p = allProducts.find(prod => prod.id === local.product_id);
+                            if (p) {
+                                return {
+                                    product_id: p.id,
+                                    product_name: p.product_name,
+                                    price: p.price,
+                                    stock: p.stock,
+                                    image: p.image,
+                                    quantity: local.quantity
+                                };
+                            }
+                            return null;
+                        }).filter(x => x !== null);
+                    }
+                }
+            }
+
+            if (items.length > 0) {
+                tbody.innerHTML = '';
+                let totalPrice = 0;
+                let totalQty = 0;
+
+                items.forEach(item => {
+                    const price = parseFloat(item.price);
+                    const subtotal = price * item.quantity;
+                    totalPrice += subtotal;
+                    totalQty += item.quantity;
+
+                    const imgUrl = item.image ? `assets/uploads/products/${item.image}` : '';
+                    const imgTag = item.image
+                        ? `<img src="${imgUrl}" alt="${item.product_name}" class="rounded-3" style="width: 60px; height: 60px; object-fit: cover;" onerror="this.src='https://placehold.co/100x100/4f46e5/ffffff?text=${encodeURIComponent(item.product_name)}'">`
+                        : `<div class="rounded-3 d-flex align-items-center justify-content-center text-white fw-bold fs-6" style="background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%); width:60px; height:60px;">${item.product_name.substring(0, 3)}</div>`;
+
+                    tbody.innerHTML += `
+                        <tr>
+                            <td style="width: 80px;">${imgTag}</td>
+                            <td>
+                                <h6 class="fw-bold text-dark mb-0">${item.product_name}</h6>
+                                <span class="small text-muted">คงเหลือในสต็อก: ${item.stock} ชิ้น</span>
+                            </td>
+                            <td class="text-center fw-medium text-secondary" style="width: 120px;">${price.toLocaleString()} ฿</td>
+                            <td class="text-center" style="width: 160px;">
+                                <div class="input-group input-group-sm mx-auto" style="width: 100px;">
+                                    <button class="btn btn-outline-secondary" type="button" onclick="updateQty(${item.product_id}, ${item.quantity - 1})"><i class="fas fa-minus"></i></button>
+                                    <input type="text" class="form-control text-center" value="${item.quantity}" readonly>
+                                    <button class="btn btn-outline-secondary" type="button" onclick="updateQty(${item.product_id}, ${item.quantity + 1})"><i class="fas fa-plus"></i></button>
+                                </div>
+                            </td>
+                            <td class="text-end fw-bold text-primary" style="width: 120px;">${subtotal.toLocaleString()} ฿</td>
+                            <td class="text-center" style="width: 80px;">
+                                <button class="btn btn-link text-danger border-0 p-0" onclick="removeItem(${item.product_id})">
+                                    <i class="far fa-trash-alt fs-5"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                cartTable.style.display = 'table';
+                placeholder.style.display = 'none';
+
+                // Update Summary
+                document.getElementById('summary-total-qty').innerText = `${totalQty} ชิ้น`;
+                document.getElementById('summary-total-price').innerText = `${totalPrice.toLocaleString()} ฿`;
+                summaryPanel.style.display = 'block';
+            } else {
+                cartTable.style.display = 'none';
+                placeholder.style.display = 'block';
+                summaryPanel.style.display = 'none';
+            }
+        }
+
+        async function updateQty(productId, newQty) {
+            await Cart.updateQuantity(productId, newQty);
+            Cart.updateBadge();
+            renderCart();
+        }
+
+        async function removeItem(productId) {
+            Swal.fire({
+                title: 'ต้องการลบสินค้านี้?',
+                text: "ยืนยันที่จะนำสินค้านี้ออกจากตะกร้าของคุณใช่หรือไม่",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'ยืนยันลบออก',
+                cancelButtonText: 'ยกเลิก'
+            }).then(async (result) => {
+                if (result.isConfirmed) {
+                    await Cart.remove(productId);
+                    Cart.updateBadge();
+                    renderCart();
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'ลบสินค้าสำเร็จ',
+                        showConfirmButton: false,
+                        timer: 1000
+                    });
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

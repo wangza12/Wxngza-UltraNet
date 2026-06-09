@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สั่งซื้อสินค้าและติดตามสถานะ - WXNGZA ULTRANET</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- SweetAlert2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Custom Style -->
+    <link href="assets/css/style.css" rel="stylesheet">
+    <style>
+        .order-history-card {
+            border-radius: 1rem;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            background: #fff;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .order-history-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .status-badge {
+            font-size: 0.85rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 2rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+
+        /* รอชำระเงิน */
+        .status-paid {
+            background-color: #d1fae5;
+            color: #059669;
+        }
+
+        /* ชำระเงินแล้ว / รอตรวจสอบ */
+        .status-shipping {
+            background-color: #dbeafe;
+            color: #2563eb;
+        }
+
+        /* กำลังจัดส่ง */
+        .status-completed {
+            background-color: #d1fae5;
+            color: #059669;
+        }
+
+        /* จัดส่งสำเร็จ */
+        .status-cancelled {
+            background-color: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* ยกเลิก */
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shield-alt text-primary me-2"></i>WXNGZA ULTRANET
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">สินค้าทั้งหมด</a></li>
+                    <li class="nav-item"><a class="nav-link" href="checkout.html">ประวัติการสั่งซื้อ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#download">ดาวน์โหลดแอป</a></li>
+                </ul>
+                <ul class="navbar-nav" id="navbar-auth-section">
+                    <li class="nav-item"><span class="nav-link">กำลังโหลด...</span></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-5">
+        <div class="container">
+
+            <div id="checkout-process-section" style="display:none;">
+                <h2 class="fw-bold mb-4 text-dark"><i
+                        class="fas fa-cash-register text-primary me-2"></i>ชำระเงินสั่งซื้อ</h2>
+                <div class="row g-4">
+                    <!-- Products Summary -->
+                    <div class="col-lg-7">
+                        <div class="card p-4 rounded-4 bg-glass-card">
+                            <h5 class="fw-bold mb-3 text-dark">สรุปรายการสินค้า</h5>
+                            <div class="table-responsive">
+                                <table class="table align-middle">
+                                    <tbody id="checkout-items-body">
+                                        <!-- Dynamic items -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment & Confirmation -->
+                    <div class="col-lg-5">
+                        <div class="card p-4 rounded-4 bg-glass-card">
+                            <h5 class="fw-bold mb-3 text-dark">ยืนยันคำสั่งซื้อ</h5>
+                            <div class="d-flex justify-content-between mb-3 pb-2 border-bottom">
+                                <span class="text-muted">ราคารวมสินค้า</span>
+                                <span class="fw-bold text-dark fs-5" id="checkout-total-price">0 ฿</span>
+                            </div>
+                            <div class="alert alert-info py-3 mb-4" role="alert">
+                                <i class="fas fa-info-circle me-2"></i>หลังกดยืนยันการสั่งซื้อสินค้าแล้ว
+                                ระบบจะแสดงช่องทางการชำระเงินและปุ่มอัปโหลดสลิปธนาคาร
+                            </div>
+                            <button class="btn btn-premium w-100 py-3" id="btn-submit-order">
+                                <i class="fas fa-check-circle me-2"></i>ยืนยันและดำเนินการต่อ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Tracking History (Visible after checkout or when accessing page directly) -->
+            <div id="order-history-section" class="mt-5">
+                <h3 class="fw-bold mb-4 text-dark"><i
+                        class="fas fa-receipt text-primary me-2"></i>ประวัติและสถานะคำสั่งซื้อ</h3>
+                <div id="orders-list-container">
+                    <!-- Dynamic orders injected here -->
+                    <div class="text-center py-5 bg-glass-card border border-secondary-subtle rounded-4">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">กำลังโหลด...</span>
+                        </div>
+                        <div class="text-muted mt-2">กำลังโหลดรายการสั่งซื้อ...</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Upload Slip Modal -->
+    <div class="modal fade" id="uploadSlipModal" tabindex="-1" aria-labelledby="uploadSlipModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content border-0 rounded-4 bg-dark text-white shadow-lg"
+                style="border: 1px solid rgba(0, 255, 102, 0.15) !important;">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold text-white" id="uploadSlipModalLabel">แจ้งชำระเงิน / อัปโหลดสลิป</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- QR and Bank Details -->
+                    <div class="text-center mb-4 p-3 bg-glass-card rounded-3">
+                        <h6 class="fw-bold text-white mb-3"><i
+                                class="fas fa-university me-2 text-primary"></i>บัญชีธนาคารสำหรับโอนเงิน</h6>
+                        <div class="mb-2 text-white-50">ธนาคารกสิกรไทย (KBANK)</div>
+                        <div class="fs-4 text-primary fw-bold mb-2">1031923758</div>
+                        <div class="mb-3 text-white">ชื่อบัญชี: รูดู่วัน ยูโซะ </div>
+
+                        <hr class="my-3 border-secondary-subtle">
+
+                        <h6 class="fw-bold text-white mb-2"><i class="fas fa-qrcode me-2 text-success"></i>สแกน QR Code
+                            PromptPay</h6>
+                        <img src="assets/images/qr-code.png" alt="PromptPay QR"
+                            class="img-fluid border p-2 bg-white rounded-3 shadow-sm mb-2" style="max-height:160px;">
+                        <div class="small text-muted">สแกนชำระตามยอดของออเดอร์</div>
+                    </div>
+
+                    <form id="slip-upload-form" enctype="multipart/form-data">
+                        <input type="hidden" id="modal-order-id" name="order_id" value="">
+                        <div class="mb-3">
+                            <label for="slip_image" class="form-label fw-bold text-secondary">แนบไฟล์รูปภาพสลิป (.JPG,
+                                .PNG, .WEBP เท่านั้น)</label>
+                            <input type="file" class="form-control" id="slip_image" name="slip_image" accept="image/*"
+                                required>
+                        </div>
+                        <button type="submit" class="btn btn-premium w-100 py-2" id="btn-submit-slip">
+                            <i class="fas fa-upload me-2"></i>อัปโหลดและส่งหลักฐาน
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delivered Product Data Modal -->
+    <div class="modal fade" id="keyDetailsModal" tabindex="-1" aria-labelledby="keyDetailsModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 bg-dark text-white shadow-lg"
+                style="border: 1px solid rgba(255,255,255,0.1) !important;">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold text-warning" id="keyDetailsModalLabel">
+                        <i class="fas fa-lock me-2 text-warning"></i>ข้อมูลการสั่งซื้อ
+                        <div class="small text-muted fs-7">Information</div>
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-start">
+                    <div class="mb-3 d-flex align-items-center justify-content-between">
+                        <span class="text-secondary small">เลือก</span>
+                        <span class="text-secondary small">ข้อมูล</span>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3 mb-3 p-3 rounded-3"
+                        style="background: #111827; border: 1px solid rgba(255,255,255,0.05);">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="modal-key-checkbox" checked
+                                style="width: 20px; height: 20px; border-color: #ffc107; background-color: transparent;">
+                        </div>
+                        <div class="w-100">
+                            <textarea class="form-control border-0 text-warning bg-transparent p-0 fs-7"
+                                id="modal-key-textarea" rows="8" readonly
+                                style="resize:none; font-family: monospace; outline: none; box-shadow: none;"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="small text-secondary mb-4" id="modal-key-date">
+                        <i class="far fa-clock me-1"></i>-
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <button class="btn btn-warning w-100 py-2 btn-sm rounded-3" onclick="copySelectedKey()"
+                                style="background: #e59800; color: black; border: none; font-weight: 500;">
+                                <i class="far fa-copy me-1"></i>คัดลอกที่เลือก
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button class="btn btn-info w-100 py-2 btn-sm rounded-3" onclick="copyAllKeys()"
+                                style="background: #0f766e; color: white; border: none; font-weight: 500;">
+                                <i class="far fa-copy me-1"></i>คัดลอกทั้งหมด
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto">
+        <div class="container">
+            <hr class="border-secondary mb-4">
+            <div class="text-center small text-muted">
+                &copy; 2026 WXNGZA ULTRANET. พัฒนาและพร้อมบริการสำหรับลูกค้าทั่วไปอย่างเป็นทางการ
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Shared App JS -->
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Wait for user session check
+            setTimeout(async () => {
+                if (!window.currentUser) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+                await setupCheckoutOrHistory();
+            }, 800);
+
+            // Handle checkout form submit
+            document.getElementById('btn-submit-order').addEventListener('click', submitCheckoutOrder);
+
+            // Slip upload submit
+            document.getElementById('slip-upload-form').addEventListener('submit', uploadSlipSubmit);
+        });
+
+        async function setupCheckoutOrHistory() {
+            // Fetch cart to check if user has items to purchase
+            const res = await API.request('api/cart.php?action=get');
+            const checkoutSec = document.getElementById('checkout-process-section');
+
+            if (res.status === 'success' && res.data.length > 0) {
+                checkoutSec.style.display = 'block';
+
+                // Render items
+                const tbody = document.getElementById('checkout-items-body');
+                tbody.innerHTML = '';
+                let total = 0;
+
+                res.data.forEach(item => {
+                    const price = parseFloat(item.price);
+                    const subtotal = price * item.quantity;
+                    total += subtotal;
+
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>
+                                <h6 class="fw-bold mb-0 text-dark">${item.product_name}</h6>
+                                <span class="small text-muted">จำนวน: ${item.quantity} ชิ้น</span>
+                            </td>
+                            <td class="text-end fw-bold text-secondary">${subtotal.toLocaleString()} ฿</td>
+                        </tr>
+                    `;
+                });
+
+                document.getElementById('checkout-total-price').innerText = `${total.toLocaleString()} ฿`;
+            } else {
+                checkoutSec.style.display = 'none';
+            }
+
+            // Always load history
+            await loadOrderHistory();
+        }
+
+        async function submitCheckoutOrder() {
+            const btn = document.getElementById('btn-submit-order');
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>กำลังดำเนินการ...`;
+
+            const res = await API.request('api/order.php?action=checkout', 'POST', {});
+
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fas fa-check-circle me-2"></i>ยืนยันและดำเนินการต่อ`;
+
+            if (res.status === 'success') {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'สั่งซื้อสำเร็จ!',
+                    text: 'สร้างใบสั่งซื้อสำเร็จ กรุณาชำระเงินและอัปโหลดรูปภาพสลิป',
+                    confirmButtonColor: '#4f46e5'
+                }).then(async () => {
+                    // Update layout
+                    document.getElementById('checkout-process-section').style.display = 'none';
+                    Cart.updateBadge();
+                    await loadOrderHistory();
+
+                    // Show upload slip modal for the new order
+                    openUploadModal(res.data.order_id);
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'ข้อผิดพลาดในการสั่งซื้อ',
+                    text: res.message,
+                    confirmButtonColor: '#4f46e5'
+                });
+            }
+        }
+
+        async function loadOrderHistory() {
+            const container = document.getElementById('orders-list-container');
+            const res = await API.request('api/order.php?action=history');
+
+            if (res.status === 'success' && res.data.length > 0) {
+                container.innerHTML = '';
+
+                res.data.forEach(order => {
+                    const date = new Date(order.created_at).toLocaleDateString('th-TH', {
+                        year: 'numeric', month: 'long', day: 'numeric',
+                        hour: '2-digit', minute: '2-digit'
+                    });
+
+                    // Map Statuses
+                    let statusLabel = '';
+                    let statusClass = '';
+                    let actionBtn = '';
+
+                    // Order states: pending, paid, shipping, completed, cancelled
+                    // Payment states: waiting (uploaded waiting review), approved, rejected, or null (not uploaded)
+
+                    if (order.status === 'pending') {
+                        if (order.slip_image) {
+                            if (order.payment_status === 'waiting') {
+                                statusLabel = 'รอตรวจสอบการโอนเงิน';
+                                statusClass = 'status-badge status-paid';
+                            } else if (order.payment_status === 'rejected') {
+                                statusLabel = 'ชำระเงินถูกปฏิเสธ (สลิปมีปัญหา)';
+                                statusClass = 'status-badge status-cancelled';
+                                actionBtn = `<button class="btn btn-warning btn-sm mt-3" onclick="openUploadModal(${order.id})"><i class="fas fa-sync-alt me-1"></i>ส่งสลิปใหม่</button>`;
+                            }
+                        } else {
+                            statusLabel = 'รอชำระเงิน';
+                            statusClass = 'status-badge status-pending';
+                            actionBtn = `<button class="btn btn-premium btn-sm mt-3" onclick="openUploadModal(${order.id})"><i class="fas fa-upload me-1"></i>แจ้งชำระเงิน</button>`;
+                        }
+                    } else if (order.status === 'paid') {
+                        statusLabel = 'ชำระเงินสำเร็จ (กำลังจัดเตรียมคีย์)';
+                        statusClass = 'status-badge status-paid';
+                    } else if (order.status === 'shipping') {
+                        statusLabel = 'ส่งมอบคีย์ข้อมูลแล้ว';
+                        statusClass = 'status-badge status-shipping';
+                    } else if (order.status === 'completed') {
+                        statusLabel = 'จัดส่งคีย์สำเร็จเรียบร้อย';
+                        statusClass = 'status-badge status-completed';
+                    } else if (order.status === 'cancelled') {
+                        statusLabel = 'ยกเลิกคำสั่งซื้อ';
+                        statusClass = 'status-badge status-cancelled';
+                    }
+
+                    // Render items list inside the order card
+                    let itemsHtml = '';
+                    order.items.forEach(item => {
+                        const price = parseFloat(item.price);
+
+                        let viewInfoBtn = '';
+                        if (item.product_data) {
+                            const cleanKey = item.product_data.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;').replace(/\n/g, '\\n').replace(/\r/g, '\\r');
+                            viewInfoBtn = `
+                                <div class="mt-2">
+                                    <button class="btn btn-danger btn-sm py-1 px-3 fs-7 fw-semibold rounded-pill d-flex align-items-center gap-1 shadow-sm" style="background-color: #dc3545; border: none;" onclick="openKeyDetailsModal('${order.id}', '${item.product_name.replace(/'/g, "\\'")}', '${cleanKey}', '${date}')">
+                                        <i class="fas fa-lock text-white small"></i> ดูข้อมูล
+                                    </button>
+                                </div>
+                            `;
+                        }
+
+                        itemsHtml += `
+                            <div class="d-flex justify-content-between align-items-center py-2 border-bottom border-light-subtle">
+                                <div>
+                                    <span class="text-muted small">${item.product_name} <strong class="text-dark">x ${item.quantity}</strong></span>
+                                    ${viewInfoBtn}
+                                </div>
+                                <span class="small text-secondary fw-semibold">${(price * item.quantity).toLocaleString()} ฿</span>
+                            </div>
+                        `;
+                    });
+
+                    container.innerHTML += `
+                        <div class="order-history-card">
+                            <div class="row g-3 align-items-center mb-3">
+                                <div class="col-md-6">
+                                    <h5 class="fw-bold text-dark mb-1">หมายเลขสั่งซื้อ: #${order.id}</h5>
+                                    <span class="small text-muted"><i class="far fa-clock me-1"></i>สั่งเมื่อ: ${date}</span>
+                                </div>
+                                <div class="col-md-6 text-md-end">
+                                    <span class="${statusClass}">${statusLabel}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3 p-3 bg-dark-subtle rounded-3" style="background: rgba(255,255,255,0.03) !important; border: 1px solid rgba(255,255,255,0.08) !important;">
+                                <h6 class="fw-bold text-secondary small mb-2">รายการสินค้าในคำสั่งซื้อ</h6>
+                                ${itemsHtml}
+                            </div>
+                            
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-muted small">ราคารวมคำสั่งซื้อ: </span>
+                                    <strong class="text-primary fs-5">${parseFloat(order.total_price).toLocaleString()} ฿</strong>
+                                </div>
+                                <div>
+                                    ${actionBtn}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                container.innerHTML = `
+                    <div class="text-center py-5 bg-glass-card border border-secondary-subtle rounded-4">
+                        <i class="fas fa-file-invoice fs-1 text-muted mb-3"></i>
+                        <h6 class="text-secondary fw-semibold">ยังไม่มีประวัติการทำรายการ</h6>
+                        <p class="text-muted small">เมื่อคุณสั่งซื้อสินค้า ประวัติรายการสินค้าของคุณจะปรากฏที่นี่</p>
+                    </div>
+                `;
+            }
+        }
+
+        function openUploadModal(orderId) {
+            document.getElementById('modal-order-id').value = orderId;
+            // Clear file input
+            document.getElementById('slip_image').value = '';
+
+            const modal = new bootstrap.Modal(document.getElementById('uploadSlipModal'));
+            modal.show();
+        }
+
+        async function uploadSlipSubmit(e) {
+            e.preventDefault();
+
+            const fileInput = document.getElementById('slip_image');
+            if (fileInput.files.length === 0) {
+                Swal.fire('กรุณาเลือกไฟล์รูปสลิป', '', 'warning');
+                return;
+            }
+
+            const btn = document.getElementById('btn-submit-slip');
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>กำลังอัปโหลดไฟล์...`;
+
+            // Prepare Form Data
+            const formData = new FormData();
+            formData.append('order_id', document.getElementById('modal-order-id').value);
+            formData.append('slip_image', fileInput.files[0]);
+            formData.append('csrf_token', API.csrfToken);
+
+            const res = await API.request('api/order.php?action=upload_slip', 'POST', formData);
+
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fas fa-upload me-2"></i>อัปโหลดและส่งหลักฐาน`;
+
+            if (res.status === 'success') {
+                // Close Modal
+                bootstrap.Modal.getInstance(document.getElementById('uploadSlipModal')).hide();
+
+                Swal.fire({
+                    icon: 'success',
+                    title: 'แจ้งโอนเงินสำเร็จ',
+                    text: 'เจ้าหน้าที่กำลังตรวจสอบยอดเงินของคุณ ขอขอบคุณค่ะ',
+                    confirmButtonColor: '#4f46e5'
+                }).then(async () => {
+                    await loadOrderHistory();
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'อัปโหลดสลิปล้มเหลว',
+                    text: res.message,
+                    confirmButtonColor: '#4f46e5'
+                });
+            }
+        }
+
+        function openKeyDetailsModal(orderId, productName, productData, date) {
+            document.getElementById('modal-key-textarea').value = productData;
+            document.getElementById('modal-key-date').innerHTML = `<i class="far fa-clock me-1"></i>${date}`;
+
+            // Default check the checkbox
+            document.getElementById('modal-key-checkbox').checked = true;
+
+            const modal = new bootstrap.Modal(document.getElementById('keyDetailsModal'));
+            modal.show();
+        }
+
+        function copySelectedKey() {
+            const checkbox = document.getElementById('modal-key-checkbox');
+            if (!checkbox.checked) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'กรุณาเลือกช่องติ๊ก',
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+                return;
+            }
+
+            const textarea = document.getElementById('modal-key-textarea');
+            textarea.select();
+            document.execCommand('copy');
+
+            Swal.fire({
+                icon: 'success',
+                title: 'คัดลอกคีย์ที่เลือกสำเร็จ!',
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 2000
+            });
+        }
+
+        function copyAllKeys() {
+            const textarea = document.getElementById('modal-key-textarea');
+            navigator.clipboard.writeText(textarea.value).then(() => {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'คัดลอกข้อมูลทั้งหมดสำเร็จ!',
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+            }).catch(err => {
+                textarea.select();
+                document.execCommand('copy');
+                Swal.fire({
+                    icon: 'success',
+                    title: 'คัดลอกข้อมูลทั้งหมดสำเร็จ!',
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+            });
+        }
+
+        window.openKeyDetailsModal = openKeyDetailsModal;
+        window.copySelectedKey = copySelectedKey;
+        window.copyAllKeys = copyAllKeys;
+    </script>
+</body>
+
+</html>

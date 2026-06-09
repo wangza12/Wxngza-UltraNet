@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ - WXNGZA ULTRANET</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- SweetAlert2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Custom Style -->
+    <link href="assets/css/style.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+        }
+        .auth-card {
+            background: rgba(13, 22, 41, 0.75) !important;
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 255, 102, 0.15) !important;
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            width: 100%;
+            max-width: 440px;
+            padding: 2.5rem;
+            animation: fadeInUp 0.6s ease;
+        }
+        .auth-title {
+            font-weight: 700;
+            color: var(--primary) !important;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .form-control-custom {
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--glass-border) !important;
+            transition: var(--transition);
+        }
+        .form-control-custom:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.25) !important;
+        }
+        .form-label-custom {
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8) !important;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+    <!-- Cloudflare Turnstile CAPTCHA -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+
+    <div class="auth-card">
+        <div class="text-center mb-4">
+            <a href="index.html" class="text-decoration-none">
+                <h2 class="auth-title text-primary"><i class="fas fa-shield-alt me-2"></i>WXNGZA ULTRANET</h2>
+            </a>
+            <h4 class="fw-semibold text-secondary">ยินดีต้อนรับกลับมา</h4>
+            <p class="text-muted">กรุณาเข้าสู่ระบบเพื่อใช้บริการการสั่งซื้อสินค้า</p>
+        </div>
+
+        <form id="login-form" novalidate>
+            <div class="mb-3">
+                <label for="email" class="form-label form-label-custom">อีเมล</label>
+                <input type="email" class="form-control form-control-custom" id="email" required placeholder="somchai@example.com">
+            </div>
+
+            <div class="mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label for="password" class="form-label form-label-custom mb-0">รหัสผ่าน</label>
+                </div>
+                <div class="position-relative">
+                    <input type="password" class="form-control form-control-custom" id="password" required placeholder="••••••••">
+                    <button type="button" class="btn position-absolute top-50 end-0 translate-middle-y text-muted" id="toggle-password" style="z-index: 10;">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mb-4 d-flex justify-content-between align-items-center">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="remember">
+                    <label class="form-check-label text-muted" for="remember">จดจำฉันในระบบ</label>
+                </div>
+            </div>
+
+            <!-- Turnstile Widget Container -->
+            <div class="mb-4 d-flex justify-content-center" id="turnstile-container"></div>
+
+            <button type="submit" class="btn btn-premium w-100 py-3 mb-3" id="btn-submit">
+                <i class="fas fa-sign-in-alt me-2"></i> เข้าสู่ระบบ
+            </button>
+
+            <div class="text-center">
+                <span class="text-muted">ยังไม่ได้เป็นสมาชิกใช่หรือไม่?</span>
+                <a href="register.html" class="text-primary fw-semibold text-decoration-none ms-1">สมัครสมาชิกใหม่</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Shared App JS -->
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        // Check if already logged in and redirect
+        async function checkSessionAndRedirect() {
+            try {
+                const res = await fetch('api/profile.php?check=session');
+                const result = await res.json();
+                if (result.status === 'success' && result.data.user) {
+                    if (result.data.user.role === 'admin') {
+                        window.location.href = 'admin/dashboard.php';
+                    } else {
+                        window.location.href = 'index.html';
+                    }
+                } else {
+                    // Set site key and status dynamically
+                    window.TURNSTILE_ENABLED = result.data.turnstile_enabled;
+                    window.TURNSTILE_SITE_KEY = result.data.turnstile_site_key;
+                    if (window.TURNSTILE_ENABLED) {
+                        renderTurnstileWidget();
+                    } else {
+                        document.getElementById('turnstile-container').style.display = 'none';
+                    }
+                }
+            } catch (e) {
+                console.log(e);
+            }
+        }
+
+        function renderTurnstileWidget() {
+            if (!window.TURNSTILE_ENABLED) return;
+            if (typeof turnstile !== 'undefined' && window.TURNSTILE_SITE_KEY) {
+                turnstile.render('#turnstile-container', {
+                    sitekey: window.TURNSTILE_SITE_KEY,
+                    theme: 'light'
+                });
+            } else {
+                setTimeout(renderTurnstileWidget, 100);
+            }
+        }
+        checkSessionAndRedirect();
+
+        // Toggle password visibility
+        const togglePassword = document.getElementById('toggle-password');
+        const passwordInput = document.getElementById('password');
+
+        togglePassword.addEventListener('click', function () {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.querySelector('i').classList.toggle('fa-eye');
+            this.querySelector('i').classList.toggle('fa-eye-slash');
+        });
+
+        // Submit form
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            const btnSubmit = document.getElementById('btn-submit');
+            
+            // Check Turnstile token if enabled
+            let turnstileResponse = '';
+            if (window.TURNSTILE_ENABLED) {
+                const responseEl = document.querySelector('[name="cf-turnstile-response"]');
+                turnstileResponse = responseEl ? responseEl.value : '';
+                if (!turnstileResponse) {
+                    Swal.fire({ icon: 'warning', title: 'กรุณายืนยันตัวตนว่าไม่ใช่หุ่นยนต์' });
+                    return;
+                }
+            }
+
+            // Basic Validation
+            if (!email || !password) {
+                Swal.fire({ icon: 'warning', title: 'กรุณากรอกข้อมูลให้ครบถ้วน' });
+                return;
+            }
+
+            // Disable button
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = `<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> กำลังเข้าสู่ระบบ...`;
+
+            const payload = {
+                email,
+                password,
+                remember
+            };
+            if (window.TURNSTILE_ENABLED) {
+                payload['cf-turnstile-response'] = turnstileResponse;
+            }
+
+            const res = await API.request('api/login.php', 'POST', payload);
+
+            btnSubmit.disabled = false;
+            btnSubmit.innerHTML = `<i class="fas fa-sign-in-alt me-2"></i> เข้าสู่ระบบ`;
+
+            if (res.status === 'success') {
+                // Synchronize cart after login
+                await Cart.syncServer();
+                
+                Swal.fire({
+                    icon: 'success',
+                    title: 'เข้าสู่ระบบสำเร็จ!',
+                    text: 'กำลังพาท่านไปยังระบบสินค้า...',
+                    showConfirmButton: false,
+                    timer: 1500
+                }).then(() => {
+                    if (res.data.user.role === 'admin') {
+                        window.location.href = 'admin/dashboard.php';
+                    } else {
+                        window.location.href = 'index.html';
+                    }
+                });
+            } else {
+                // Reset CAPTCHA on failure if enabled
+                if (window.TURNSTILE_ENABLED && typeof turnstile !== 'undefined') {
+                    turnstile.reset();
+                }
+                Swal.fire({
+                    icon: 'error',
+                    title: 'เข้าสู่ระบบล้มเหลว',
+                    text: res.message,
+                    confirmButtonColor: '#4f46e5'
+                });
+            }
+        });
+    </script>
+</body>
+</html>

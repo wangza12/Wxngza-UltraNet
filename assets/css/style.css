@@ -1,0 +1,698 @@
+/* assets/css/style.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Kanit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #00ff66;         /* Neon Cyber Green */
+    --primary-hover: #00e65a;   /* Darker Neon Green */
+    --secondary: #10b981;       /* Emerald Green */
+    --accent: #00ff88;          /* Bright Cyber Mint */
+    --dark: #04060a;            /* Pitch black base background */
+    --light: #0d1527;           /* Card slate background */
+    --body-bg: #04060a;
+    --card-bg: rgba(13, 22, 41, 0.75);
+    --glass-border: rgba(0, 255, 102, 0.12);
+    --glass-border-hover: rgba(0, 255, 102, 0.35);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 8px 32px 0 rgba(0, 255, 102, 0.15);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: 'Kanit', 'Inter', sans-serif;
+    background-color: var(--body-bg) !important;
+    color: var(--text-main) !important;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #04060a;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 102, 0.25);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 255, 102, 0.45);
+}
+
+/* Glassmorphism Navbar */
+.navbar-custom {
+    background: rgba(4, 6, 10, 0.85) !important;
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    border-bottom: 1px solid var(--glass-border) !important;
+    transition: var(--transition);
+}
+
+.navbar-custom .navbar-brand {
+    font-weight: 700;
+    color: var(--primary) !important;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
+}
+
+.navbar-custom .nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 400;
+    transition: var(--transition);
+}
+
+.navbar-custom .nav-link:hover, .navbar-custom .nav-link.active {
+    color: var(--primary) !important;
+    transform: translateY(-1px);
+    text-shadow: 0 0 8px rgba(0, 255, 102, 0.4);
+}
+
+/* Hero Carousel */
+.carousel-item {
+    height: 480px;
+    background-position: center;
+    background-size: cover;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.carousel-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(4, 6, 10, 0.92) 0%, rgba(0, 255, 102, 0.12) 100%) !important;
+    display: flex;
+    align-items: center;
+}
+
+.carousel-caption-custom {
+    color: #fff;
+    max-width: 650px;
+    padding-left: 2rem;
+    animation: fadeInUp 0.8s ease;
+}
+
+/* Premium Cards */
+.card, .card-premium {
+    background: var(--card-bg) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 1.25rem !important;
+    overflow: hidden;
+    color: var(--text-main) !important;
+    box-shadow: var(--shadow) !important;
+    transition: var(--transition) !important;
+}
+
+.card:hover, .card-premium:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: 0 12px 30px rgba(0, 255, 102, 0.15) !important;
+    border-color: var(--glass-border-hover) !important;
+}
+
+.card-premium .card-img-wrapper {
+    position: relative;
+    overflow: hidden;
+    padding-top: 75%; /* 4:3 Aspect Ratio */
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.card-premium .card-img-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.card-premium:hover .card-img-top {
+    transform: scale(1.08);
+}
+
+.card-premium .badge-category {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: rgba(4, 6, 10, 0.85);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    padding: 0.35rem 0.75rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    z-index: 2;
+    text-shadow: 0 0 5px rgba(0, 255, 102, 0.2);
+}
+
+/* Ratings */
+.stars-outer {
+    position: relative;
+    display: inline-block;
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.15);
+}
+
+.stars-outer::before {
+    content: "\f005 \f005 \f005 \f005 \f005";
+}
+
+.stars-inner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    color: var(--primary);
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    text-shadow: 0 0 5px rgba(0, 255, 102, 0.3);
+}
+
+.stars-inner::before {
+    content: "\f005 \f005 \f005 \f005 \f005";
+}
+
+/* Premium Buttons */
+.btn-premium {
+    background: linear-gradient(135deg, #00c853 0%, #00ff66 100%) !important;
+    border: none !important;
+    color: #04060a !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 0.75rem !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 15px rgba(0, 255, 102, 0.3) !important;
+    transition: var(--transition);
+}
+
+.btn-premium:hover {
+    background: linear-gradient(135deg, #00ff66 0%, #00c853 100%) !important;
+    color: #04060a !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 22px rgba(0, 255, 102, 0.5) !important;
+}
+
+.btn-premium:disabled {
+    background: #1e293b !important;
+    color: #64748b !important;
+    box-shadow: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.btn-outline-premium {
+    border: 2px solid var(--primary) !important;
+    color: var(--primary) !important;
+    background: transparent !important;
+    padding: 0.5rem 1.4rem;
+    border-radius: 0.75rem !important;
+    font-weight: 500 !important;
+    transition: var(--transition);
+}
+
+.btn-outline-premium:hover {
+    background: var(--primary) !important;
+    color: #04060a !important;
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.35) !important;
+}
+
+/* Global Text Overrides for Dark Mode */
+.text-dark {
+    color: var(--text-main) !important;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.text-secondary {
+    color: #a7f3d0 !important; /* Cyber mint/secondary text */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-main) !important;
+}
+
+.breadcrumb-item a {
+    color: var(--primary) !important;
+}
+
+.breadcrumb-item.active {
+    color: var(--text-muted) !important;
+}
+
+strong.text-dark {
+    color: var(--text-main) !important;
+}
+
+/* Forms styling */
+.form-control, .form-select {
+    background-color: rgba(4, 6, 10, 0.8) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--text-main) !important;
+    border-radius: 0.5rem !important;
+    padding: 0.75rem 1rem !important;
+    transition: var(--transition);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: rgba(4, 6, 10, 0.95) !important;
+    border-color: var(--primary) !important;
+    color: var(--text-main) !important;
+    box-shadow: 0 0 12px rgba(0, 255, 102, 0.25) !important;
+}
+
+.form-control::placeholder {
+    color: #4b5563 !important;
+}
+
+.input-group-text {
+    background-color: rgba(13, 22, 41, 0.9) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--text-muted) !important;
+}
+
+/* Tables styling */
+.table {
+    color: var(--text-main) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.table-light {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: var(--text-main) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.table > :not(caption) > * > * {
+    background-color: transparent !important;
+    color: var(--text-main) !important;
+}
+
+.table-responsive {
+    border: none !important;
+}
+
+/* Modals styling */
+.modal-content {
+    background-color: #070c17 !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 1.5rem !important;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8) !important;
+}
+
+.modal-header, .modal-footer {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.modal-body {
+    color: var(--text-main) !important;
+}
+
+.modal-content.bg-dark {
+    background-color: #070c17 !important;
+    border-color: var(--glass-border) !important;
+}
+
+.modal-body textarea {
+    color: var(--primary) !important;
+}
+
+/* Alerts styling */
+.alert-info {
+    background-color: rgba(0, 255, 102, 0.08) !important;
+    border: 1px solid rgba(0, 255, 102, 0.2) !important;
+    color: #a7f3d0 !important;
+}
+
+.alert-danger {
+    background-color: rgba(239, 68, 68, 0.1) !important;
+    border: 1px solid rgba(239, 68, 68, 0.2) !important;
+    color: #fca5a5 !important;
+}
+
+/* Badges styling */
+.badge.bg-success {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    border: 1px solid rgba(16, 185, 129, 0.3) !important;
+    color: #34d399 !important;
+}
+
+.badge.bg-danger {
+    background-color: rgba(239, 68, 68, 0.15) !important;
+    border: 1px solid rgba(239, 68, 68, 0.3) !important;
+    color: #fca5a5 !important;
+}
+
+.badge.bg-light {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: var(--text-muted) !important;
+}
+
+.badge.bg-warning {
+    background-color: rgba(245, 158, 11, 0.15) !important;
+    border: 1px solid rgba(245, 158, 11, 0.3) !important;
+    color: #fbbf24 !important;
+}
+
+/* Cart badge */
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.4rem;
+    border-radius: 50%;
+    background-color: var(--primary) !important;
+    color: #04060a !important;
+    font-weight: bold;
+    box-shadow: 0 0 8px rgba(0, 255, 102, 0.5);
+}
+
+/* Specific Page Overrides */
+/* Login & Register Pages styling */
+body:has(.auth-card) {
+    background: linear-gradient(135deg, #04060a 0%, #070d19 50%, #0b1528 100%) !important;
+}
+
+.auth-card {
+    background: rgba(9, 15, 29, 0.85) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: 0 20px 50px rgba(0, 255, 102, 0.08) !important;
+    border-radius: 1.5rem !important;
+}
+
+.auth-card .text-secondary {
+    color: var(--text-muted) !important;
+}
+
+.auth-card .text-muted {
+    color: #64748b !important;
+}
+
+.auth-card input {
+    background-color: rgba(4, 6, 10, 0.7) !important;
+}
+
+/* Category cards inside index.html */
+.category-icon-card {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--text-main) !important;
+    border-radius: 1.25rem !important;
+}
+
+.category-icon-card:hover {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.2) !important;
+    color: var(--primary) !important;
+}
+
+.category-icon {
+    color: var(--primary) !important;
+    text-shadow: 0 0 10px rgba(0, 255, 102, 0.25);
+}
+
+/* Review cards in detail.html */
+.review-card {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    color: var(--text-main) !important;
+    border-radius: 1rem !important;
+}
+
+/* Order History cards in checkout.html */
+.order-history-card {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--text-main) !important;
+    border-radius: 1.25rem !important;
+}
+
+.order-history-card .bg-light {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Status Badges */
+.status-badge {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 2rem;
+    font-weight: 500;
+}
+
+.status-pending {
+    background-color: rgba(245, 158, 11, 0.15) !important;
+    color: #fbbf24 !important;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.status-paid {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    color: #34d399 !important;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-shipping {
+    background-color: rgba(59, 130, 246, 0.15) !important;
+    color: #60a5fa !important;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.status-completed {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    color: #34d399 !important;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-cancelled {
+    background-color: rgba(239, 68, 68, 0.15) !important;
+    color: #fca5a5 !important;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Admin Dashboard layout overrides */
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: 260px;
+    background: #060913 !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+    border-right: 1px solid rgba(0, 255, 102, 0.1) !important;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.admin-sidebar .sidebar-heading {
+    padding: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.admin-sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.7) !important;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-left: 4px solid transparent;
+    transition: var(--transition);
+}
+
+.admin-sidebar .nav-link:hover, .admin-sidebar .nav-link.active {
+    color: #fff !important;
+    background: rgba(0, 255, 102, 0.05) !important;
+    border-left-color: var(--primary) !important;
+}
+
+.admin-content {
+    flex-grow: 1;
+    background-color: #04060a !important;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+/* Metric Cards override */
+.card-metric {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 1.25rem !important;
+    padding: 1.5rem;
+    box-shadow: var(--shadow) !important;
+    color: var(--text-main) !important;
+    transition: var(--transition);
+}
+
+.card-metric:hover {
+    transform: translateY(-4px) !important;
+    border-color: var(--glass-border-hover) !important;
+}
+
+.card-metric .metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-main) !important;
+}
+
+.metric-purple { background: rgba(0, 255, 102, 0.05) !important; color: var(--primary) !important; border: 1px solid rgba(0, 255, 102, 0.15); }
+.metric-green { background: rgba(16, 185, 129, 0.05) !important; color: var(--secondary) !important; border: 1px solid rgba(16, 185, 129, 0.15); }
+.metric-orange { background: rgba(245, 158, 11, 0.05) !important; color: #fbbf24 !important; border: 1px solid rgba(245, 158, 11, 0.15); }
+.metric-blue { background: rgba(59, 130, 246, 0.05) !important; color: #60a5fa !important; border: 1px solid rgba(59, 130, 246, 0.15); }
+
+/* Slip view modal image */
+.slip-preview {
+    border: 1px solid var(--glass-border);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Footer styling override */
+footer {
+    background-color: #020305 !important;
+    border-top: 1px solid var(--glass-border);
+    color: rgba(255, 255, 255, 0.5) !important;
+    padding: 3rem 0 1.5rem 0;
+}
+
+footer a {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+footer a:hover {
+    color: var(--primary) !important;
+    text-shadow: 0 0 5px rgba(0, 255, 102, 0.25);
+}
+
+/* ============================================================
+   GLOBAL DARK MODE OVERRIDES
+   Fixes bg-white / bg-light white-on-white text visibility
+   across all pages (frontend + admin)
+   ============================================================ */
+
+/* bg-white → dark card */
+.bg-white {
+    background: rgba(13, 22, 41, 0.75) !important;
+    color: var(--text-main) !important;
+}
+
+/* bg-light → slightly lighter dark */
+.bg-light {
+    background: rgba(20, 30, 55, 0.8) !important;
+    color: var(--text-main) !important;
+}
+
+/* text that assumed a white background */
+.text-dark {
+    color: var(--text-main) !important;
+}
+.text-secondary {
+    color: #a7f3d0 !important;
+}
+
+/* Table head bg-light */
+.table-light, thead.table-light > tr > th, thead.table-light > tr > td {
+    background: rgba(0, 255, 102, 0.06) !important;
+    color: var(--primary) !important;
+    border-color: rgba(0, 255, 102, 0.12) !important;
+}
+
+/* Table striped rows */
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background: rgba(255, 255, 255, 0.02) !important;
+    color: var(--text-main) !important;
+}
+
+/* Pagination links */
+.page-link {
+    background: rgba(13, 22, 41, 0.8) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--text-main) !important;
+}
+.page-link:hover {
+    background: rgba(0, 255, 102, 0.12) !important;
+    color: var(--primary) !important;
+}
+.page-item.active .page-link {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: #04060a !important;
+}
+.page-item.disabled .page-link {
+    background: rgba(13, 22, 41, 0.4) !important;
+    color: #4b5563 !important;
+}
+
+/* Bootstrap default Modal */
+.modal-content {
+    background: rgba(10, 16, 30, 0.97) !important;
+    border: 1px solid rgba(0, 255, 102, 0.15) !important;
+    color: var(--text-main) !important;
+}
+.modal-header {
+    border-bottom-color: rgba(0, 255, 102, 0.1) !important;
+}
+.modal-footer {
+    border-top-color: rgba(0, 255, 102, 0.1) !important;
+}
+
+/* Alert info (blue) → dark teal */
+.alert-info {
+    background: rgba(6, 78, 120, 0.25) !important;
+    border-color: rgba(56, 189, 248, 0.3) !important;
+    color: #7dd3fc !important;
+}
+
+/* Badge bg-light (section labels) */
+.badge.bg-light {
+    background: rgba(0, 255, 102, 0.08) !important;
+    color: var(--primary) !important;
+}
+
+/* Input bg-light override */
+.form-control.bg-light,
+.form-select.bg-light {
+    background: rgba(13, 22, 41, 0.8) !important;
+    color: var(--text-main) !important;
+}
+
+/* Border separators on dark cards */
+.border-bottom {
+    border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+}
+.border-light-subtle {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+.border-secondary-subtle {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}

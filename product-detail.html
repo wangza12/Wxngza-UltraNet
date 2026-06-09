@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดแพ็กเกจ - WXNGZA ULTRANET</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- SweetAlert2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- Custom Style -->
+    <link href="assets/css/style.css" rel="stylesheet">
+    <style>
+        .product-img-detail {
+            border-radius: 1.5rem;
+            max-height: 480px;
+            object-fit: cover;
+            width: 100%;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .review-card {
+            border-radius: 1rem;
+            background-color: #f8fafc;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .star-rating-selector {
+            font-size: 1.5rem;
+            color: #cbd5e1;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .star-rating-selector .fa-star.active {
+            color: var(--accent);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-shield-alt text-primary me-2"></i>WXNGZA ULTRANET
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="products.html">สินค้าทั้งหมด</a></li>
+                    <li class="nav-item"><a class="nav-link" href="checkout.html">ประวัติการสั่งซื้อ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#download">ดาวน์โหลดแอป</a></li>
+                </ul>
+                <ul class="navbar-nav" id="navbar-auth-section">
+                    <li class="nav-item"><span class="nav-link">กำลังโหลด...</span></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-5">
+        <div class="container">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">หน้าแรก</a></li>
+                    <li class="breadcrumb-item"><a href="products.html" class="text-decoration-none">สินค้าทั้งหมด</a>
+                    </li>
+                    <li class="breadcrumb-item active" id="breadcrumb-product-name" aria-current="page">กำลังโหลด...
+                    </li>
+                </ol>
+            </nav>
+
+            <!-- Product Details Section -->
+            <div class="row g-5 mb-5" id="product-detail-container">
+                <div class="col-md-6 text-center">
+                    <div class="placeholder-glow">
+                        <div class="placeholder col-12 rounded-4" style="height: 350px;"></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="placeholder-glow">
+                        <span class="placeholder col-4 mb-2"></span>
+                        <h2 class="placeholder col-8 mb-3"></h2>
+                        <p class="placeholder col-12"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews and Comments -->
+            <div class="row g-5">
+                <!-- Review List (Col 7) -->
+                <div class="col-lg-7">
+                    <h4 class="fw-bold mb-4 text-dark"><i class="fas fa-comments text-primary me-2"></i>รีวิวจากลูกค้า
+                        (<span id="review-total-count">0</span>)</h4>
+                    <div id="reviews-list-container">
+                        <!-- Dynamic Reviews -->
+                    </div>
+                </div>
+
+                <!-- Write Review Form (Col 5) -->
+                <div class="col-lg-5">
+                    <div class="card p-4 rounded-4 bg-glass-card" id="write-review-card">
+                        <h4 class="fw-bold mb-3 text-dark"><i
+                                class="fas fa-pen-fancy text-primary me-2"></i>เขียนรีวิวสินค้า</h4>
+
+                        <div id="review-form-auth-wrapper">
+                            <p class="text-muted small">กรุณาเข้าสู่ระบบเพื่อแสดงความคิดเห็นและให้คะแนนสินค้านี้</p>
+                            <a href="login.html" class="btn btn-premium w-100"><i
+                                    class="fas fa-sign-in-alt me-2"></i>เข้าสู่ระบบเพื่อรีวิว</a>
+                        </div>
+
+                        <form id="review-submit-form" style="display: none;">
+                            <div class="mb-3">
+                                <label class="form-label d-block fw-semibold text-secondary">ให้คะแนนของคุณ</label>
+                                <div class="star-rating-selector" id="rating-selector">
+                                    <i class="fas fa-star" data-rating="1"></i>
+                                    <i class="fas fa-star" data-rating="2"></i>
+                                    <i class="fas fa-star" data-rating="3"></i>
+                                    <i class="fas fa-star" data-rating="4"></i>
+                                    <i class="fas fa-star" data-rating="5"></i>
+                                </div>
+                                <input type="hidden" id="selected-rating" value="5">
+                            </div>
+                            <div class="mb-3">
+                                <label for="review-comment"
+                                    class="form-label fw-semibold text-secondary">ความคิดเห็น</label>
+                                <textarea class="form-control border-light-subtle bg-light" id="review-comment" rows="4"
+                                    required placeholder="แชร์ความรู้สึกเกี่ยวกับการใช้งานสินค้าชิ้นนี้..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-premium w-100 py-2" id="btn-submit-review">
+                                <i class="fas fa-paper-plane me-2"></i>ส่งรีวิวสินค้า
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto">
+        <div class="container">
+            <hr class="border-secondary mb-4">
+            <div class="text-center small text-muted">
+                &copy; 2026 WXNGZA ULTRANET. พัฒนาและพร้อมบริการสำหรับลูกค้าทั่วไปอย่างเป็นทางการ
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Shared App JS -->
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        let currentProductId = 0;
+        let productStock = 0;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            currentProductId = parseInt(urlParams.get('id')) || 0;
+
+            if (currentProductId <= 0) {
+                Swal.fire('ไม่พบรหัสสินค้า', 'กรุณาเลือกดูสินค้าจากหน้าหลัก', 'warning').then(() => {
+                    window.location.href = 'products.html';
+                });
+                return;
+            }
+
+            await loadProductDetails();
+            setupReviewForm();
+        });
+
+        async function loadProductDetails() {
+            const res = await API.request(`api/products.php?action=detail&id=${currentProductId}`);
+            if (res.status === 'success') {
+                const product = res.data.product;
+                const reviews = res.data.reviews;
+
+                productStock = parseInt(product.stock);
+
+                // Set breadcrumb and window title
+                document.getElementById('breadcrumb-product-name').innerText = product.product_name;
+                document.title = `${product.product_name} - Detail`;
+
+                // Render detail container
+                const container = document.getElementById('product-detail-container');
+                const price = parseFloat(product.price).toLocaleString();
+                const rating = parseFloat(product.avg_rating);
+
+                const imgUrl = product.image ? `assets/uploads/products/${product.image}` : '';
+                const imgTag = product.image
+                    ? `<img src="${imgUrl}" class="product-img-detail img-fluid" alt="${product.product_name}" onerror="this.src='https://placehold.co/600x480/4f46e5/ffffff?text=${encodeURIComponent(product.product_name)}'">`
+                    : `<div class="d-flex align-items-center justify-content-center text-white fw-bold fs-2 rounded-4" style="background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%); width:100%; height:380px;">${product.product_name.substring(0, 3)}</div>`;
+
+                const stockBadge = product.stock > 0
+                    ? `<span class="badge bg-success py-2 px-3 fs-6">มีสินค้าคงเหลือในคลัง ${product.stock} ชิ้น</span>`
+                    : `<span class="badge bg-danger py-2 px-3 fs-6">สินค้าหมดชั่วคราว</span>`;
+
+                const quantityAndCartAction = product.stock > 0
+                    ? `
+                        <div class="mb-4">
+                            <label for="quantity" class="form-label fw-bold text-secondary">จำนวนที่ต้องการสั่งซื้อ</label>
+                            <div class="input-group" style="width: 140px;">
+                                <button class="btn btn-outline-secondary" type="button" onclick="changeQty(-1)"><i class="fas fa-minus"></i></button>
+                                <input type="number" class="form-control text-center" id="quantity" value="1" min="1" max="${product.stock}" readonly>
+                                <button class="btn btn-outline-secondary" type="button" onclick="changeQty(1)"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+                        <button class="btn btn-premium btn-lg w-100 py-3 mb-2" id="btn-add-to-cart">
+                            <i class="fas fa-shopping-cart me-2"></i>เพิ่มลงตะกร้าสินค้า
+                        </button>
+                    `
+                    : `
+                        <div class="alert alert-danger py-3" role="alert">
+                            <i class="fas fa-exclamation-triangle me-2"></i>ขออภัย สินค้าหมดชั่วคราว คุณยังไม่สามารถกดสั่งซื้อได้ในขณะนี้
+                        </div>
+                        <button class="btn btn-secondary btn-lg w-100 py-3 mb-2" disabled>
+                            <i class="fas fa-times me-2"></i>สินค้าหมดชั่วคราว
+                        </button>
+                    `;
+
+                container.innerHTML = `
+                    <div class="col-md-6">
+                        ${imgTag}
+                    </div>
+                    <div class="col-md-6 d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="badge bg-primary px-3 py-2 rounded-pill mb-2">${product.category_name}</span>
+                            <h1 class="fw-bold text-dark mb-2">${product.product_name}</h1>
+                            
+                            <div class="mb-3 d-flex align-items-center gap-3">
+                                ${getRatingStarsHtml(rating)}
+                                <span class="fw-semibold text-warning fs-5">${rating.toFixed(1)} / 5</span>
+                                <span class="text-muted">(${product.review_count} รีวิวจากลูกค้า)</span>
+                            </div>
+
+                            <h2 class="fw-bold text-primary mb-4">${price} ฿</h2>
+                            
+                            <div class="mb-4">
+                                <h5 class="fw-bold text-secondary">รายละเอียดสินค้า</h5>
+                                <p class="text-muted leading-relaxed" style="white-space: pre-line;">${product.description}</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="mb-3">
+                                ${stockBadge}
+                            </div>
+                            ${quantityAndCartAction}
+                        </div>
+                    </div>
+                `;
+
+                // Add to cart click event
+                const btnAddToCart = document.getElementById('btn-add-to-cart');
+                if (btnAddToCart) {
+                    btnAddToCart.addEventListener('click', async () => {
+                        const qty = parseInt(document.getElementById('quantity').value);
+                        await Cart.add(currentProductId, qty);
+                    });
+                }
+
+                // Render reviews list
+                document.getElementById('review-total-count').innerText = reviews.length;
+                const reviewsContainer = document.getElementById('reviews-list-container');
+                if (reviews.length > 0) {
+                    reviewsContainer.innerHTML = '';
+                    reviews.forEach(r => {
+                        const date = new Date(r.created_at).toLocaleDateString('th-TH', {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        });
+                        reviewsContainer.innerHTML += `
+                            <div class="review-card">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="fw-bold text-dark"><i class="fas fa-user-circle me-1 text-secondary"></i>คุณ ${r.firstname} ${r.lastname}</span>
+                                    <span class="text-muted small">${date}</span>
+                                </div>
+                                <div class="mb-2">
+                                    ${getRatingStarsHtml(r.rating)}
+                                </div>
+                                <p class="mb-0 text-muted small" style="white-space: pre-line;">${r.comment}</p>
+                            </div>
+                        `;
+                    });
+                } else {
+                    reviewsContainer.innerHTML = `
+                        <div class="text-center py-5 bg-glass-card border border-secondary-subtle rounded-4">
+                            <i class="far fa-comment-dots fs-1 text-muted mb-3"></i>
+                            <h6 class="text-secondary fw-semibold">ยังไม่มีรีวิวสำหรับสินค้านี้</h6>
+                            <p class="text-muted small">เป็นคนแรกที่เขียนรีวิวสินค้าชิ้นนี้เพื่อช่วยเหลือการตัดสินใจของผู้อื่น!</p>
+                        </div>
+                    `;
+                }
+            } else {
+                Swal.fire('เกิดข้อผิดพลาด', res.message, 'error');
+            }
+        }
+
+        function changeQty(amount) {
+            const input = document.getElementById('quantity');
+            let val = parseInt(input.value) + amount;
+            if (val < 1) val = 1;
+            if (val > productStock) val = productStock;
+            input.value = val;
+        }
+
+        function setupReviewForm() {
+            const authWrapper = document.getElementById('review-form-auth-wrapper');
+            const submitForm = document.getElementById('review-submit-form');
+            const ratingSelector = document.getElementById('rating-selector');
+            const stars = ratingSelector.querySelectorAll('.fa-star');
+            const hiddenInput = document.getElementById('selected-rating');
+
+            // Handle session changes
+            setTimeout(() => {
+                if (window.currentUser) {
+                    authWrapper.style.display = 'none';
+                    submitForm.style.display = 'block';
+                } else {
+                    authWrapper.style.display = 'block';
+                    submitForm.style.display = 'none';
+                }
+            }, 1200);
+
+            // Handle rating clicks
+            stars.forEach(star => {
+                // Initial fill (5 stars default)
+                star.classList.add('active');
+
+                star.addEventListener('click', function () {
+                    const rating = this.getAttribute('data-rating');
+                    hiddenInput.value = rating;
+
+                    stars.forEach(s => {
+                        if (s.getAttribute('data-rating') <= rating) {
+                            s.classList.add('active');
+                        } else {
+                            s.classList.remove('active');
+                        }
+                    });
+                });
+            });
+
+            // Review submit event
+            submitForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const rating = document.getElementById('selected-rating').value;
+                const comment = document.getElementById('review-comment').value.trim();
+                const btnSubmit = document.getElementById('btn-submit-review');
+
+                if (comment.length === 0) {
+                    Swal.fire('กรุณากรอกความคิดเห็น', '', 'warning');
+                    return;
+                }
+
+                btnSubmit.disabled = true;
+                btnSubmit.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>กำลังบันทึก...`;
+
+                const res = await API.request('api/reviews.php', 'POST', {
+                    product_id: currentProductId,
+                    rating: rating,
+                    comment: comment
+                });
+
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = `<i class="fas fa-paper-plane me-2"></i>ส่งรีวิวสินค้า`;
+
+                if (res.status === 'success') {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'บันทึกรีวิวสำเร็จ',
+                        text: 'ขอบคุณสำหรับรีวิวสินค้าของคุณ',
+                        showConfirmButton: false,
+                        timer: 1500
+                    }).then(() => {
+                        document.getElementById('review-comment').value = '';
+                        loadProductDetails();
+                    });
+                } else {
+                    Swal.fire('ไม่สามารถส่งรีวิวได้', res.message, 'error');
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
